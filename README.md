@@ -24,3 +24,7 @@ For Eurobot, use `sim` after building a workspace that provides `navigation2_run
 | [docker/start-vnc.sh](docker/start-vnc.sh) | Starts the VNC server and terminal session. |
 
 Compose binds the VNC port to the host loopback by default. Set `VNC_BIND_ADDRESS` to choose a different interface. Stop the viewer with `docker compose -f docker/docker-compose.yaml down`.
+
+## Smoke test
+
+Run `./scripts/smoke-test.sh` with Docker Compose and Python 3. It builds the viewer, verifies the VNC protocol on a temporary loopback port, and checks that RViz2 initializes OpenGL. The temporary test container is removed when the check ends.
