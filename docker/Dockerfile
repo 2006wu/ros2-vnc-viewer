@@ -1,4 +1,4 @@
-FROM osrf/ros:humble-deskto
+FROM osrf/ros:humble-desktop
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Etc/UTC
@@ -26,30 +26,10 @@ COPY start-vnc.sh /home/user/start-vnc.sh
 RUN chown user:user /home/user/start-vnc.sh && \
     chmod +x /home/user/start-vnc.sh
 
+COPY ros-workspace.bash /tmp/ros-workspace.bash
+RUN cat /tmp/ros-workspace.bash >> /home/user/.bashrc && rm /tmp/ros-workspace.bash
+
 USER user
-
-# setup bashrc
-RUN cat << 'EOF' >> /home/user/.bashrc
-
-export TERM=xterm-256color
-
-if [ -f /opt/ros/humble/setup.bash ]; then
-  . /opt/ros/humble/setup.bash
-fi
-
-if [ -f "$HOME/Eurobot-2026-Navigation/Eurobot-2026-Navigation2/install/setup.bash" ]; then
-  . "$HOME/Eurobot-2026-Navigation/Eurobot-2026-Navigation2/install/setup.bash"
-fi
-
-PS1='\[\e[01;32m\]\u@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
-
-alias sim='ros2 launch navigation2_run sim_launch.py'
-alias object='ros2 run object_layer ObjectSim'
-alias rival='ros2 run object_layer ObjectSim'
-
-EOF
-
-# end of bashrc
 
 ENV VNC_PASSWORD=ros
 ENV DISPLAY=:1
